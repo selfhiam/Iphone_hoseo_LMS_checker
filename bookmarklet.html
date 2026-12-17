@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>호서 LMS 체크 · Safari 북마크로 쓰기</title>
+<style>
+:root { --bg:#F5F6FA; --card:#fff; --text:#14161A; --sub:#5F6673; --line:#E6E9F0; --pri:#2F5BEA; --warn:#FFF4E0; --ok:#16A34A;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0F1115; --card:#171A20; --text:#E8EAEE; --sub:#A9B0BC; --line:#2A2F3A; --pri:#7C9BFF; --warn:#3A2C12; --ok:#4ADE80; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 var(--font); word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:560px; margin:0 auto; padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font-size:24px; line-height:1.3; margin:8px 0 4px; }
+.lead { color:var(--sub); margin:0 0 18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; }
+.card h2 { font-size:17px; margin:0 0 8px; display:flex; gap:10px; align-items:center; }
+.num { flex:none; width:26px; height:26px; border-radius:50%; background:var(--pri); color:#fff; font-size:14px; display:inline-flex; align-items:center; justify-content:center; }
+ol, ul { margin:6px 0 0; padding-left:20px; } li { margin:4px 0; }
+textarea { width:100%; height:110px; font:12px/1.4 ui-monospace,Menlo,monospace; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--bg); color:var(--text); }
+button { width:100%; margin-top:10px; padding:14px; border:0; border-radius:12px; background:var(--pri); color:#fff; font:600 16px var(--font); }
+button.done { background:var(--ok); }
+.note { background:var(--warn); border-radius:12px; padding:10px 12px; font-size:14.5px; margin-top:10px; }
+code { font-family:ui-monospace,Menlo,monospace; font-size:.92em; }
+.small { color:var(--sub); font-size:14px; }
+a { color:var(--pri); }
+</style>
+</head>
+<body>
+<main>
+  <h1>호서 LMS 체크<br>Safari 북마크로 쓰기</h1>
+  <p class="lead">앱 설치 없이, 북마크 하나로 LMS 할 일 화면을 띄웁니다. 처음 한 번만 4단계(약 3분)를 따라 하면 됩니다.</p>
+
+  <section class="card">
+    <h2><span class="num">1</span>코드 복사하기</h2>
+    <p class="small">아래 버튼을 누르면 북마크에 넣을 코드가 복사됩니다.</p>
+    <textarea id="code" readonly>javascript:(function(){var LMS='https://learn.hoseo.ac.kr';var PAGES='https://selfhiam.github.io/Iphone_hoseo_LMS_checker/hoseo-lms-check.user.js';var RAW='https://raw.githubusercontent.com/selfhiam/Iphone_hoseo_LMS_checker/main/hoseo-lms-check.user.js';var MSG_FAIL='\uC2A4\uD06C\uB9BD\uD2B8\uB97C \uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC778\uD130\uB137 \uC5F0\uACB0\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.';if(location.origin!==LMS){location.href=LMS+'/my/';return;}var running=document.getElementById('hoseo-lms-check');if(running){running.dispatchEvent(new CustomEvent('hlc-open'));return;}function add(script){script.setAttribute('data-hlc-inject','1');document.documentElement.appendChild(script);}var s=document.createElement('script');s.src=PAGES+'?t='+Date.now();s.onerror=function(){fetch(RAW+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(code){var inline=document.createElement('script');inline.textContent=code;add(inline);}).catch(function(){alert(MSG_FAIL);});};add(s);})();</textarea>
+    <button id="copy" type="button">코드 복사</button>
+    <p class="small">버튼이 안 되면 위 칸을 길게 눌러 <b>전체 선택 → 복사</b>하세요. 코드는 <code>javascript:</code>로 시작해서 <code>})();</code>로 끝나야 합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>아무 페이지나 북마크 추가</h2>
+    <ol>
+      <li>지금 이 페이지에서 Safari <b>공유 버튼</b>(네모에 위쪽 화살표)을 누릅니다. 공유 버튼이 안 보이면 주소창 옆 <b>⋯</b>을 먼저 누르세요.</li>
+      <li>목록을 내려 <b>북마크 추가</b>를 누릅니다.</li>
+      <li>이름을 <b>LMS체크</b>로 바꿉니다. (나중에 주소창에서 이 이름으로 찾습니다.)</li>
+      <li>위치는 <b>즐겨찾기</b>로 두고 <b>저장</b>을 누릅니다.</li>
+    </ol>
+    <p class="note">지금 저장된 주소는 이 페이지 주소입니다. 다음 단계에서 코드로 바꿉니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>북마크 주소를 코드로 바꾸기</h2>
+    <ol>
+      <li>Safari의 <b>책 모양 아이콘</b>(북마크)을 누릅니다. 안 보이면 <b>⋯ → 북마크</b>입니다.</li>
+      <li>위쪽에서 <b>북마크 탭</b>(책 모양)을 고르고 <b>즐겨찾기</b> 폴더로 들어갑니다.</li>
+      <li>오른쪽 아래 <b>편집</b>을 누른 다음, 방금 만든 <b>LMS체크</b>를 누릅니다.</li>
+      <li>두 번째 칸(주소)의 <b>ⓧ</b>를 눌러 비웁니다.</li>
+      <li>빈 칸을 길게 눌러 <b>붙여넣기</b>합니다.</li>
+      <li>키보드의 <b>완료</b> → 목록의 <b>완료</b>를 눌러 저장합니다.</li>
+    </ol>
+    <p class="note">주소가 <code>javascript:</code>로 시작하는지 꼭 확인하세요. 앞에 <code>https://</code>나 빈칸이 남아 있으면 동작하지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>LMS에서 실행하기</h2>
+    <ol>
+      <li>Safari로 <a href="https://learn.hoseo.ac.kr/my/">learn.hoseo.ac.kr</a>에 들어가 <b>로그인</b>합니다.</li>
+      <li>LMS 화면에서 <b>주소창</b>을 누르고 <b>LMS체크</b>를 입력합니다.</li>
+      <li>아래 목록에 뜨는 <b>북마크 항목 LMS체크</b>를 누릅니다. (구글 검색 항목이 아니라 북마크 항목입니다.)</li>
+      <li>잠시 뒤 할 일 화면이 뜹니다.</li>
+    </ol>
+    <p class="small">주소창을 누르면 즐겨찾기가 바로 보이므로, 거기서 LMS체크를 눌러도 됩니다. 책 모양 아이콘 → 즐겨찾기 → LMS체크도 같습니다.</p>
+    <p class="note">주소창에 코드를 직접 붙여넣으면 Safari가 실행하지 않고 검색해 버립니다. 반드시 북마크를 눌러 실행하세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>안 될 때</h2>
+    <ul>
+      <li><b>눌러도 아무 일이 없다:</b> 3단계의 주소가 <code>javascript:</code>로 시작하는지, 끝이 <code>})();</code>인지 확인하고 다시 붙여넣으세요.</li>
+      <li><b>구글 검색 결과가 뜬다:</b> 주소창에 코드를 직접 넣었거나, 목록에서 검색 항목을 눌렀습니다. 북마크 항목을 누르세요.</li>
+      <li><b>LMS 첫 화면으로 이동만 한다:</b> LMS가 아닌 페이지에서 눌러서 그렇습니다. 화면이 뜬 뒤 한 번 더 누르세요.</li>
+      <li><b>로그인 화면이 뜬다:</b> 로그인이 풀린 상태입니다. 로그인한 다음 다시 누르세요.</li>
+      <li><b>“스크립트를 불러오지 못했어요”:</b> 인터넷 연결을 확인하세요. 콘텐츠 차단기 앱을 쓰고 있다면 learn.hoseo.ac.kr에서 잠시 꺼 보세요.</li>
+      <li><b>모든 북마크가 안 된다:</b> 설정 → 앱 → Safari → 고급 → <b>JavaScript</b>가 켜져 있는지 확인하세요.</li>
+      <li><b>카카오톡·인스타 안에서 열었다:</b> 앱 속 브라우저에서는 안 됩니다. Safari에서 여세요.</li>
+      <li><b>다른 페이지로 갔더니 화면이 사라졌다:</b> 정상입니다. 북마크로 띄운 화면은 그 페이지에서만 유지되니 다시 누르세요.</li>
+    </ul>
+  </section>
+
+  <p class="small">북마크는 누를 때마다 이 저장소(GitHub)의 최신 스크립트를 불러오므로 업데이트를 따로 할 필요가 없습니다. 학교에서 만든 것이 아닌 비공식 도구이며, 로그인한 LMS 화면 안에서 읽기만 하고 비밀번호는 다루지 않습니다.</p>
+  <p class="small"><a href="./">Userscripts 앱으로 설치하는 방법</a> · <a href="https://github.com/selfhiam/Iphone_hoseo_LMS_checker">GitHub</a></p>
+</main>
+<script>
+(function () {
+  var area = document.getElementById('code');
+  var btn = document.getElementById('copy');
+  function ok() { btn.textContent = '복사됐어요! 2단계로 가세요'; btn.className = 'done'; }
+  function fallback() {
+    area.focus(); area.select(); area.setSelectionRange(0, area.value.length);
+    try { if (document.execCommand('copy')) return ok(); } catch (e) {}
+    btn.textContent = '칸을 길게 눌러 직접 복사해 주세요';
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(area.value).then(ok, fallback);
+    else fallback();
+  });
+})();
+</script>
+</body>
+</html>
